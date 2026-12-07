@@ -109,9 +109,7 @@ svg { display: block; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(247, 251, 250, .82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--canvas);
   border-bottom: 1px solid var(--hairline);
 }
 .nav-inner {
@@ -156,15 +154,7 @@ main {
   padding: clamp(40px, 7vw, 72px) 0 clamp(56px, 8vw, 88px);
 }
 .form-head { margin-bottom: 26px; }
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--accent-deep);
-}
-.wipe { height: 24px; margin: 10px 0 12px; }
+.wipe { height: 24px; margin: 0 0 12px; }
 .wipe svg { width: min(210px, 62%); height: 100%; overflow: visible; }
 .wipe-glow {
   fill: none;
@@ -445,13 +435,12 @@ footer .brand .care { color: var(--accent); }
       </svg>
       <span>STAY<span class="care">CARE</span></span>
     </a>
-    <a class="back-link" href="/"><span aria-hidden="true">←</span> 메인으로</a>
+    <a class="back-link" href="/">메인으로</a>
   </div>
 </nav>
 
 <main id="main">
   <div class="form-head rise">
-    <p class="eyebrow">Apply</p>
     <div class="wipe" id="wipe" aria-hidden="true">
       <svg viewBox="0 0 320 26" preserveAspectRatio="none">
         <path class="wipe-glow" d="M4 15 C 96 5, 226 23, 316 11" pathLength="100"/>

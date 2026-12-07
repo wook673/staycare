@@ -115,7 +115,6 @@ body {
   font-weight: 600;
   letter-spacing: 2.5px;
   color: var(--on-dark);
-  text-transform: uppercase;
 }
 .nav-logo span { color: var(--primary-on-dark); }
 
@@ -131,9 +130,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0 20px;
-  background: rgba(245,245,247,0.82);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: var(--canvas-parchment);
   border-bottom: 1px solid rgba(0,0,0,0.08);
 }
 .sub-nav-label { font-size: 17px; font-weight: 600; letter-spacing: -0.374px; color: var(--ink); }
@@ -206,39 +203,9 @@ body {
 .tile-dark .t-body,
 .tile-dark-2 .t-body      { color: var(--body-muted); }
 
-/* Section eyebrow */
-.eyebrow {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: var(--primary);
-  margin-bottom: var(--sp-xs);
-}
-.tile-dark .eyebrow,
-.tile-dark-2 .eyebrow { color: var(--primary-on-dark); }
-
 /* ─────────────────────────────────────────────
    CARDS  (utility card style — lg radius, hairline)
 ───────────────────────────────────────────── */
-.card {
-  background: var(--canvas);
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-lg);
-  padding: var(--sp-lg);
-}
-.card-dark {
-  background: var(--surface-tile-2);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: var(--r-lg);
-  padding: var(--sp-lg);
-}
-.card-dark.selected {
-  border-color: var(--primary-on-dark);
-  border-width: 2px;
-  padding: calc(var(--sp-lg) - 1px);
-}
 
 /* ─────────────────────────────────────────────
    HERO TILE
@@ -253,7 +220,7 @@ body {
 /* ─────────────────────────────────────────────
    FEAR / REVIEW CARDS
 ───────────────────────────────────────────── */
-.review-card {
+.review-item {
   background: var(--canvas);
   border-radius: var(--r-lg);
   padding: 20px var(--sp-lg);
@@ -283,21 +250,8 @@ body {
 /* ─────────────────────────────────────────────
    IDENTITY CARDS (Why Us)
 ───────────────────────────────────────────── */
-.id-card   { margin-bottom: 10px; }
-.id-num    { font-size: 52px; font-weight: 600; line-height: 1; color: var(--hairline); margin-bottom: 10px; letter-spacing: -2px; }
-.id-tag    {
-  display: inline-block;
-  background: var(--primary);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 12px;
-  border-radius: var(--r-pill);
-  letter-spacing: -0.12px;
-  margin-top: 14px;
-}
-.id-card.featured { border-color: var(--primary); border-width: 2px; padding: calc(var(--sp-lg) - 1px); }
-.id-card.featured .id-num { color: rgba(0,102,204,0.12); }
+.id-item   { margin-bottom: 10px; }
+.id-item.featured { border-color: var(--primary); border-width: 2px; padding: calc(var(--sp-lg) - 1px); }
 
 /* ─────────────────────────────────────────────
    SERVICE PHOTO GRID
@@ -308,20 +262,20 @@ body {
   gap: 10px;
   margin-bottom: var(--sp-md);
 }
-.photo-card {
+.photo-item {
   border-radius: var(--r-lg);
   overflow: hidden;
   aspect-ratio: 3 / 4;
   position: relative;
 }
-.photo-card img { width: 100%; height: 100%; object-fit: cover; }
+.photo-item img { width: 100%; height: 100%; object-fit: cover; }
 .photo-overlay {
   position: absolute;
   bottom: 0; left: 0; right: 0;
   padding: 14px;
   background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
 }
-.photo-tag {
+.photo-cap {
   display: inline-block;
   background: var(--primary);
   color: #ffffff;
@@ -354,42 +308,18 @@ body {
   flex-direction: column;
   justify-content: flex-end;
 }
-.phyto-badge {
-  display: inline-block;
-  background: var(--primary);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 3px 9px;
-  border-radius: var(--r-pill);
-  letter-spacing: -0.12px;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-  width: fit-content;
-}
 
-.neb-card {
+.neb-item {
   display: flex;
   gap: 18px;
   align-items: flex-start;
-}
-.neb-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.neb-tag {
-  background: rgba(0,102,204,0.08);
-  color: var(--primary);
-  font-size: 12px;
-  font-weight: 400;
-  padding: 4px 10px;
-  border-radius: var(--r-pill);
-  border: 1px solid rgba(0,102,204,0.18);
-  letter-spacing: -0.12px;
 }
 
 /* ─────────────────────────────────────────────
    ROI TABLE
 ───────────────────────────────────────────── */
 .roi-table  { overflow: hidden; }
-.roi-head   { background: var(--ink); padding: 12px 20px; font-size: 12px; font-weight: 600; letter-spacing: -0.12px; text-transform: uppercase; color: var(--on-dark); }
+.roi-head   { background: var(--ink); padding: 12px 20px; font-size: 12px; font-weight: 600; letter-spacing: -0.12px;color: var(--on-dark); }
 .roi-row    { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 20px; border-bottom: 1px solid var(--hairline); background: var(--canvas); }
 .roi-row:last-child { border-bottom: none; }
 .roi-label  { font-size: 14px; color: var(--ink-muted-80); flex: 1; line-height: 1.43; letter-spacing: -0.224px; }
@@ -408,7 +338,7 @@ body {
 .plan-row   { display: flex; justify-content: space-between; align-items: center; }
 .plan-term  { font-size: 17px; font-weight: 600; color: var(--on-dark); display: block; margin-bottom: 3px; }
 .plan-best  { color: var(--primary-on-dark); }
-.plan-badge {
+.plan-mark {
   display: inline-block;
   background: var(--primary-on-dark);
   color: #000000;
@@ -480,20 +410,8 @@ body {
   flex-direction: column;
   justify-content: flex-end;
 }
-.pet-badge {
-  display: inline-block;
-  background: var(--primary);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: var(--r-pill);
-  margin-bottom: 8px;
-  width: fit-content;
-  letter-spacing: -0.12px;
-}
 
-.pet-pain-card {
+.pet-pain {
   background: rgba(0,0,0,0.03);
   border: 1px solid var(--hairline);
   border-radius: var(--r-lg);
@@ -504,7 +422,7 @@ body {
 .pet-pain-item  { font-size: 14px; color: var(--ink-muted-80); display: flex; align-items: center; gap: 8px; padding: 3px 0; letter-spacing: -0.224px; }
 .pet-x          { color: var(--ink-muted-48); font-weight: 600; font-size: 12px; flex-shrink: 0; }
 
-.pet-price-card { overflow: hidden; }
+.pet-offer { overflow: hidden; }
 .pet-price-head {
   background: var(--primary);
   padding: 12px 20px;
@@ -550,15 +468,6 @@ body {
 ───────────────────────────────────────────── */
 .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .proof-item { text-align: center; }
-.proof-num   {
-  font-size: 34px;
-  font-weight: 600;
-  color: var(--primary);
-  line-height: 1;
-  letter-spacing: -0.374px;
-  display: block;
-  margin-bottom: 7px;
-}
 .proof-label { font-size: 14px; color: var(--ink-muted-80); line-height: 1.43; letter-spacing: -0.224px; }
 
 /* ─────────────────────────────────────────────
@@ -605,6 +514,35 @@ body {
   .hero-tile { padding: 44px 20px 60px; }
   .cta-tile { padding: 56px 20px; }
 }
+
+/* ===== 디자인 철칙 정리 2026-12-08 ===== */
+.id-item { margin-bottom: 0; padding: 22px 0; border-top: 1px solid var(--ink); }
+.id-item.featured { border-top: 2px solid var(--primary); padding: 22px 0; }
+.id-note { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--primary); }
+.review-item { background: none; border-radius: 0; border-top: 1px solid rgba(255,255,255,0.16); padding: 18px 0; margin-bottom: 0; }
+.review-item .review-score, .review-item .review-text, .review-item .review-text em { color: #ffffff; }
+.review-item .review-date, .review-item .review-user, .review-item .review-plat { color: var(--body-muted); }
+.review-item .review-plat { background: none; padding: 0; }
+.review-item .review-hr { background: rgba(255,255,255,0.12); }
+.verdict-box { background: none; border: 0; border-top: 1px solid rgba(255,255,255,0.16); border-radius: 0; padding: 24px 0 0; }
+.photo-cap { display: block; background: none; padding: 0; border-radius: 0; color: #ffffff; font-size: 12px; font-weight: 600; opacity: .9; margin-bottom: 4px; letter-spacing: -0.12px; }
+.neb-item { display: flex; gap: 18px; align-items: flex-start; margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.16); }
+.neb-item .t-body-strong { color: #ffffff; }
+.neb-item .t-caption { color: var(--body-muted); }
+.neb-points { margin-top: 10px; font-size: 13px; color: var(--primary-on-dark); }
+.roi-table { background: none; border: 0; border-radius: 0; padding: 0; overflow: visible; }
+.roi-head { background: none; color: var(--ink); border-bottom: 2px solid var(--ink); padding: 10px 0; }
+.roi-row { background: none; padding: 13px 0; }
+.plan-stack { gap: 0; }
+.plan-line { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.14); }
+.plan-line.selected { border-bottom-color: var(--primary-on-dark); }
+.plan-mark { margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--primary-on-dark); }
+.includes-block { margin-top: 8px; }
+.plan-footnote { background: none; border: 0; border-top: 1px solid rgba(255,255,255,0.14); border-radius: 0; padding: 16px 0 0; }
+.pet-pain { background: none; border: 0; border-radius: 0; padding: 0; margin-bottom: 18px; }
+.pet-offer { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-lg); overflow: hidden; }
+.proof-grid { gap: 0 24px; }
+.proof-item { text-align: left; padding: 14px 0 12px; border-top: 1px solid var(--ink); }
 </style>
 </head>
 <body>
@@ -626,7 +564,6 @@ body {
      HERO TILE  (Light — #ffffff)
 ══════════════════════════════════════════ -->
 <section class="hero-tile">
-  <span class="eyebrow">에어비앤비 자동화 청소</span>
   <h1 class="t-hero">숙소가 알아서<br>돌아갑니다</h1>
   <p class="t-lead hero-sub">
     숙소 때문에 직접 불려다니는 시간<br>그런 일상 자동 실현해드립니다
@@ -641,7 +578,6 @@ body {
      FEAR TILE  (Dark — #272729)
 ══════════════════════════════════════════ -->
 <section class="tile tile-dark">
-  <span class="eyebrow">실제 일어나는 일</span>
   <h2 class="t-display-md mb-lg">숙소 위생 부정 리뷰<br>왜 생길까요?</h2>
 
   <!-- 실제 리뷰 스크린샷 (base64 주입) -->
@@ -649,7 +585,7 @@ body {
        style="width:100%;border-radius:var(--r-sm);" />
 
   <!-- 리뷰 1 -->
-  <div class="review-card mb-sm">
+  <div class="review-item mb-sm">
     <div class="review-stars">⭐</div>
     <div class="review-meta">
       <span class="review-score">2점</span>
@@ -662,7 +598,7 @@ body {
   </div>
 
   <!-- 리뷰 2 -->
-  <div class="review-card mb-sm">
+  <div class="review-item mb-sm">
     <div class="review-stars">⭐⭐</div>
     <div class="review-meta">
       <span class="review-score">4점</span>
@@ -675,7 +611,7 @@ body {
   </div>
 
   <!-- 리뷰 3 -->
-  <div class="review-card">
+  <div class="review-item">
     <div class="review-stars">⭐</div>
     <div class="review-meta">
       <span class="review-score">2점</span>
@@ -698,28 +634,22 @@ body {
      WHY US TILE  (Parchment — #f5f5f7)
 ══════════════════════════════════════════ -->
 <section id="why" class="tile tile-parchment">
-  <span class="eyebrow">Why Staycare</span>
   <h2 class="t-display-md mb-lg">숙소 걱정이 끝납니다.<br>믿습니다.</h2>
 
-  <div class="card id-card">
-    <div class="id-num">01</div>
+  <div class="id-item">
     <p class="t-body-strong">직접 에어비앤비를 운영해봤습니다</p>
     <p class="t-body mt-sm color-muted">숙박업 경험 기반 고객지향 운영노하우 7가지를 직접 운영하며 생긴 실전 숙소 문제들을 해결해 온 팀입니다. 대행 업체보다 믿습니다.</p>
-    <span class="id-tag">HOSTED BY HOST</span>
   </div>
 
-  <div class="card id-card">
-    <div class="id-num">02</div>
+  <div class="id-item">
     <p class="t-body-strong">원격 관리의 시간적 자유로움을 드립니다</p>
     <p class="t-body mt-sm color-muted">어디서든 편안하게 직접 확인하고 싶을 때, 완료 즉시 5분 안에 확인 알림을 받으세요.</p>
-    <span class="id-tag">REMOTE MANAGEMENT</span>
   </div>
 
-  <div class="card id-card featured">
-    <div class="id-num">03</div>
+  <div class="id-item featured">
     <p class="t-body-strong">완벽한 청결, 다음 예약 걱정없어집니다</p>
     <p class="t-body mt-sm color-muted">원격으로 운영하다 보면 확인이 어려워지고 완벽한 청결이 흔들립니다. 가끔이라도 기준 아래가 되면 스스로 볼 게 없다 말씀드립니다.<br><br>숙소 관리 앱의 완벽한 청결 패키지 즉시 5분 내 현장 확인 가능합니다</p>
-    <span class="id-tag">완벽한 청결 포함</span>
+    <p class="id-note">완벽한 청결 포함</p>
   </div>
 </section>
 
@@ -727,21 +657,20 @@ body {
      SERVICE DETAIL TILE  (Light — #ffffff)
 ══════════════════════════════════════════ -->
 <section class="tile tile-light">
-  <span class="eyebrow">Service Detail</span>
   <h2 class="t-display-md mb-lg">직접 보여드립니다</h2>
 
   <div class="photo-grid">
-    <div class="photo-card">
+    <div class="photo-item">
       <img id="img_toilet" alt="화장실 전후 비교 청소" />
       <div class="photo-overlay">
-        <span class="photo-tag">화장실 청소</span>
+        <span class="photo-cap">화장실 청소</span>
         <span class="photo-title">화장실 위생의<br>전체 청소</span>
       </div>
     </div>
-    <div class="photo-card">
+    <div class="photo-item">
       <img id="img_diffuser" alt="디퓨저 아로마 세팅" />
       <div class="photo-overlay">
-        <span class="photo-tag">아로마 세팅</span>
+        <span class="photo-cap">아로마 세팅</span>
         <span class="photo-title">디퓨저<br>아로마 세팅</span>
       </div>
     </div>
@@ -754,20 +683,18 @@ body {
      PHYTONCIDE TILE  (Dark — #272729)
 ══════════════════════════════════════════ -->
 <section class="tile tile-dark">
-  <span class="eyebrow">피톤치드 살균</span>
   <h2 class="t-display-md mb-md">스프레이로는<br>안 됩니다</h2>
   <p class="t-body color-muted-dark mb-lg">대나무숲 디퓨저를 쓰면 청소로 세제로 청소하지 않습니다. 강력한 성분으로 강하게 집 전체에 살균해 완전 청소해드립니다.</p>
 
   <div class="phyto-img-wrap">
     <img id="img_forest" alt="피톤치드 숲" />
     <div class="phyto-overlay">
-      <span class="phyto-badge">Phytoncide</span>
       <p class="t-tagline" style="color:#fff;margin-bottom:4px;">피톤치드</p>
       <p class="t-caption" style="color:var(--body-muted);">나무에서 방출되는 자연 살균 항균 성분<br>강력한 항균력으로 완벽 청결해드립니다</p>
     </div>
   </div>
 
-  <div class="card neb-card">
+  <div class="neb-item">
     <div style="flex-shrink:0;">
       <svg width="54" height="78" viewBox="0 0 64 88" fill="none">
         <rect x="16" y="44" width="32" height="38" rx="6" fill="#f0f4ff" stroke="#0066cc" stroke-width="1"/>
@@ -783,12 +710,7 @@ body {
     <div style="flex:1;">
       <p class="t-body-strong mb-sm">피톤치드 네뷸라이저</p>
       <p class="t-caption color-muted mb-sm" style="line-height:1.65;">특수 제조된 살균 성분으로 강력하게 분사됩니다. 에어비앤비 숙소 내 반려동물 냄새·담배 냄새도 완전히 제거합니다.</p>
-      <div class="neb-tags">
-        <span class="neb-tag">화장실 청소</span>
-        <span class="neb-tag">반려동물 냄새 제거</span>
-        <span class="neb-tag">99.9% 살균</span>
-        <span class="neb-tag">담배연기 냄새 제거</span>
-      </div>
+      <p class="neb-points">화장실 청소 · 반려동물 냄새 제거 · 99.9% 살균 · 담배연기 냄새 제거</p>
     </div>
   </div>
 </section>
@@ -797,10 +719,9 @@ body {
      ROI TILE  (Parchment — #f5f5f7)
 ══════════════════════════════════════════ -->
 <section class="tile tile-parchment">
-  <span class="eyebrow">비용 대비</span>
   <h2 class="t-display-md mb-lg">월 10만원으로<br>자동 실현 구조 완성</h2>
 
-  <div class="card roi-table" style="padding:0;">
+  <div class="roi-table">
     <div class="roi-head">월 수익 vs 지출 비교</div>
     <div class="roi-row"><span class="roi-label">구독 요금 1개월</span><span class="roi-val roi-pos">100,000원 확정</span></div>
     <div class="roi-row"><span class="roi-label">직접 관리 시 시간 비용 (월 4회)</span><span class="roi-val roi-neg">시간 + 교통비/기름값</span></div>
@@ -815,7 +736,6 @@ body {
      SUBSCRIPTION PLANS TILE  (Dark — #272729)
 ══════════════════════════════════════════ -->
 <section class="tile tile-dark">
-  <span class="eyebrow">Subscription Plans</span>
   <h2 class="t-display-md mb-xl">합리적인 구독<br>3개월 확정 기본가</h2>
 
   <div class="price-hero">
@@ -825,10 +745,10 @@ body {
 
   <div class="plan-stack">
     <!-- 3개월 (기본) -->
-    <div class="card-dark selected">
+    <div class="plan-line selected">
       <div class="plan-row">
         <div>
-          <span class="plan-term plan-best">3개월 정기 <span class="plan-badge">기본가</span></span>
+          <span class="plan-term plan-best">3개월 정기 <span class="plan-mark">기본가</span></span>
           <span class="plan-rooms">월 1개월 기준 · 3개월 선불 결제</span>
         </div>
         <div class="plan-price-area">
@@ -839,7 +759,7 @@ body {
       </div>
     </div>
     <!-- 6개월 -->
-    <div class="card-dark">
+    <div class="plan-line">
       <div class="plan-row">
         <div>
           <span class="plan-term">6개월 정기</span>
@@ -853,7 +773,7 @@ body {
       </div>
     </div>
     <!-- 12개월 -->
-    <div class="card-dark">
+    <div class="plan-line">
       <div class="plan-row">
         <div>
           <span class="plan-term">12개월 정기</span>
@@ -869,7 +789,7 @@ body {
   </div>
 
   <!-- 포함 서비스 -->
-  <div class="card-dark">
+  <div class="includes-block">
     <p class="includes-title">구독 포함 서비스 — 모든 플랜 동일</p>
     <div class="include-item"><span class="inc-dot"></span>매달 숙소 최소 청소 4회 (추가 숙소 비례)</div>
     <div class="include-item"><span class="inc-dot"></span>입실·퇴실·중간·이월 전체 청소</div>
@@ -892,18 +812,16 @@ body {
      PET ADD-ON TILE  (Light — #ffffff)
 ══════════════════════════════════════════ -->
 <section class="tile tile-light">
-  <span class="eyebrow">Add-on Package</span>
   <h2 class="t-display-md mb-lg">반려동물 숙소 전용<br>패키지 추가</h2>
 
   <div class="pet-img-wrap">
     <img id="img_dog" alt="반려동물 전용 패키지" />
     <div class="pet-overlay">
-      <span class="pet-badge">🐾 Pet Clean Pack</span>
       <p class="t-tagline" style="color:#fff;">반려동물 숙소라면<br>구독에 추가하세요</p>
     </div>
   </div>
 
-  <div class="pet-pain-card">
+  <div class="pet-pain">
     <p class="pet-pain-title">반려동물 숙소라면 꼭 필요해요</p>
     <div class="pet-pain-item"><span class="pet-x">✕</span>매달 청소 때만 털청소가 되지 않아서</div>
     <div class="pet-pain-item"><span class="pet-x">✕</span>다음 반려동물 부정 리뷰가 쌓여서</div>
@@ -912,7 +830,7 @@ body {
 
   <p class="t-body-strong text-center mb-md" style="color:var(--primary);">반려동물을 위해 청소해드립니다</p>
 
-  <div class="card pet-price-card" style="padding:0;">
+  <div class="pet-offer">
     <div class="pet-price-head">
       <span class="t-caption-str" style="color:#fff;">반려동물 전용 구독 Add-on</span>
       <span class="t-tagline" style="color:#fff;">+80,000원<span style="font-size:14px;font-weight:400;letter-spacing:-0.224px;">/월</span></span>
@@ -934,33 +852,26 @@ body {
      PROOF OF CLEAN TILE  (Parchment — #f5f5f7)
 ══════════════════════════════════════════ -->
 <section class="tile tile-parchment">
-  <span class="eyebrow">Proof of Clean</span>
   <h2 class="t-display-md mb-md">청소 완료<br>즉시 5분 안에 알림</h2>
   <p class="t-body mb-xl color-muted">직접 관리 없이 어디서든 바로 확인. 청소 기록이 지금 바로 보관되어 언제든 확인합니다</p>
 
   <div class="proof-grid">
-    <div class="card proof-item">
-      <span class="proof-num">01</span>
+    <div class="proof-item">
       <span class="proof-label">침대<br>침구 청소 완료</span>
     </div>
-    <div class="card proof-item">
-      <span class="proof-num">02</span>
+    <div class="proof-item">
       <span class="proof-label">화장실<br>전후비교·청소</span>
     </div>
-    <div class="card proof-item">
-      <span class="proof-num">03</span>
+    <div class="proof-item">
       <span class="proof-label">주방<br>냉장고·전자레인지</span>
     </div>
-    <div class="card proof-item">
-      <span class="proof-num">04</span>
+    <div class="proof-item">
       <span class="proof-label">거실<br>바닥 청소 상태</span>
     </div>
-    <div class="card proof-item">
-      <span class="proof-num">05</span>
+    <div class="proof-item">
       <span class="proof-label">공기청정기/카펫<br>청소 완료</span>
     </div>
-    <div class="card proof-item" style="border-color:var(--primary);background:rgba(0,102,204,0.03);">
-      <span class="proof-num" style="font-size:21px;">+</span>
+    <div class="proof-item">
       <span class="proof-label">보험·손해배상<br>실시간 확인</span>
     </div>
   </div>
@@ -970,14 +881,13 @@ body {
      CTA TILE  (Dark — #272729)
 ══════════════════════════════════════════ -->
 <section class="cta-tile tile-dark text-center">
-  <span class="eyebrow">Staycare</span>
   <h2 class="t-display-lg mt-sm mb-sm" style="color:var(--on-dark);">지금 바로<br>상담하세요</h2>
   <p class="t-body color-muted-dark mt-sm mb-xl">방문 전문가 + 편리함 당신의<br>부동산이 알아서 작동합니다</p>
   <div class="btn-row btn-row-center">
     <a href="http://pf.kakao.com/_xowpqn/chat" target="_blank"
        class="btn btn-primary btn-primary-dark"
        style="font-size:17px;padding:14px 28px;">
-      카카오채널로 상담하기 →
+      카카오채널로 상담하기
     </a>
   </div>
   <p class="t-fine mt-lg" style="color:var(--body-muted);">경기도 부천시 소사본동 102번지 29 · 직접 문의</p>

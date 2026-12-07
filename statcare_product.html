@@ -126,23 +126,6 @@ svg { display: block; }
 }
 section { padding: clamp(72px, 10vw, 130px) 0; }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--accent-deep);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.eyebrow::before {
-  content: "";
-  width: 22px; height: 2px;
-  background: var(--accent);
-  border-radius: 2px;
-}
 
 h1, h2, h3 {
   font-family: var(--font-display);
@@ -154,10 +137,7 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
 .sec-head { max-width: 720px; margin-bottom: clamp(36px, 5vw, 60px); }
 .sec-head p.lead { margin-top: 16px; color: var(--ink-soft); font-size: clamp(16px, 1.6vw, 18px); }
 .sec-head.center { margin-inline: auto; text-align: center; }
-.sec-head.center .eyebrow { justify-content: center; }
-.sec-head.center .eyebrow::before { display: none; }
 
-.accent { color: var(--accent); }
 
 /* ===== 시그니처: 스퀴지 와이프 ===== */
 .wipe {
@@ -203,9 +183,7 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(247, 251, 250, .82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--canvas);
   border-bottom: 1px solid var(--hairline);
 }
 .nav-inner {
@@ -272,7 +250,6 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
   gap: clamp(28px, 5vw, 64px);
   align-items: center;
 }
-.hero-copy .eyebrow { margin-bottom: 20px; }
 .hero h1 {
   font-size: clamp(40px, 5.6vw, 72px);
   line-height: 1.16;
@@ -288,13 +265,6 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
   margin-top: 6px;
 }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-.hero-note {
-  margin-top: 22px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  letter-spacing: .06em;
-  color: var(--ink-soft);
-}
 .hero-art { position: relative; }
 .hero-art svg { width: 100%; height: auto; }
 .orbit-node { animation: bob 6s ease-in-out infinite; }
@@ -385,15 +355,6 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
   background: linear-gradient(115deg, #eafaf4, var(--canvas) 55%);
 }
 .mod:nth-child(5) .mod-icon { margin-bottom: 0; }
-.mod-num {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: .2em;
-  color: var(--accent-deep);
-  display: block;
-  margin-bottom: 14px;
-}
-.mod:nth-child(5) .mod-num { margin-bottom: 6px; }
 .mod-icon {
   width: 46px; height: 46px;
   border-radius: 14px;
@@ -421,8 +382,6 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
 
 /* ===== 문제 제기 ===== */
 .problem { background: var(--ink); color: #e8f4f0; }
-.problem .eyebrow { color: #7de3c3; }
-.problem .eyebrow::before { background: #7de3c3; }
 .problem h2 { color: #fff; }
 .problem .wipe-glow { stroke: rgba(125, 227, 195, .18); }
 .problem .wipe-line { stroke: #7de3c3; }
@@ -442,11 +401,7 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
   font-size: clamp(15px, 1.8vw, 17.5px);
   font-weight: 600;
 }
-.chain .arrow {
-  color: #7de3c3;
-  font-weight: 400;
-  font-family: var(--font-mono);
-}
+.chain .arrow { width: 22px; height: 2px; background: #7de3c3; border-radius: 2px; flex-shrink: 0; }
 .chain .loss { color: #ffc87a; }
 .problem-punch {
   margin-top: 40px;
@@ -456,7 +411,6 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
   letter-spacing: -0.02em;
   color: #fff;
 }
-.problem-punch .accent { color: #7de3c3; }
 
 /* ===== Why Staycare ===== */
 .why-grid {
@@ -465,35 +419,18 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
   gap: 20px;
   align-items: start;
 }
-.why-card {
+.why-item {
   background: var(--panel);
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
   padding: 32px 28px;
   box-shadow: var(--shadow-soft);
 }
-.why-card:nth-child(2) { margin-top: 34px; }
-.why-card:nth-child(3) { margin-top: 68px; }
-.why-num {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: .18em;
-  color: var(--accent-deep);
-}
-.why-card h3 { font-size: 20px; margin: 12px 0 12px; line-height: 1.35; }
-.why-card p { font-size: 15px; color: var(--ink-soft); }
-.why-card p + p { margin-top: 10px; }
-.why-tag {
-  display: inline-block;
-  margin-top: 18px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .18em;
-  color: var(--accent-deep);
-  background: var(--aqua);
-  border-radius: 999px;
-  padding: 7px 14px;
-}
+.why-item:nth-child(2) { margin-top: 34px; }
+.why-item:nth-child(3) { margin-top: 68px; }
+.why-item h3 { font-size: 20px; margin: 12px 0 12px; line-height: 1.35; }
+.why-item p { font-size: 15px; color: var(--ink-soft); }
+.why-item p + p { margin-top: 10px; }
 
 /* ===== 청소 디테일: 좌우 교차 ===== */
 .detail { background: var(--panel); border-block: 1px solid var(--hairline); }
@@ -514,12 +451,6 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
   place-items: center;
 }
 .detail-art svg { width: min(200px, 60%); height: auto; color: var(--accent-deep); }
-.detail-copy .kicker {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: .2em;
-  color: var(--accent-deep);
-}
 .detail-copy h3 {
   font-size: clamp(23px, 2.6vw, 30px);
   margin: 10px 0 8px;
@@ -540,17 +471,17 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
-.care-card {
+.care-item {
   background: var(--panel);
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
   padding: 30px 28px;
   box-shadow: var(--shadow-soft);
 }
-.care-card .mod-icon { margin-bottom: 18px; }
-.care-card h3 { font-size: 20px; margin-bottom: 10px; }
-.care-card p { font-size: 15px; color: var(--ink-soft); }
-.care-card p strong { color: var(--ink); }
+.care-item .mod-icon { margin-bottom: 18px; }
+.care-item h3 { font-size: 20px; margin-bottom: 10px; }
+.care-item p { font-size: 15px; color: var(--ink-soft); }
+.care-item p strong { color: var(--ink); }
 
 /* ===== 비용 분석: 대결형 2칼럼 ===== */
 .duel {
@@ -730,19 +661,6 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
   transform: translateY(-12px);
 }
 .plan-best:hover { transform: translateY(-16px); }
-.best-badge {
-  position: absolute;
-  top: -15px; left: 50%;
-  transform: translateX(-50%);
-  background: var(--sun);
-  color: #5e3c00;
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: .04em;
-  border-radius: 999px;
-  padding: 6px 16px;
-  box-shadow: 0 8px 18px -8px rgba(255, 182, 72, .8);
-}
 .plan-includes {
   margin-top: clamp(30px, 4vw, 44px);
   background: var(--canvas);
@@ -800,19 +718,6 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
   pointer-events: none;
 }
 .pet-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(26px, 4vw, 56px); }
-.pet-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: .2em;
-  color: var(--accent-deep);
-  background: #fff;
-  border: 1px solid var(--hairline);
-  border-radius: 999px;
-  padding: 8px 15px;
-}
 .pet-banner h3 { font-size: clamp(24px, 3vw, 34px); margin: 16px 0 8px; }
 .pet-lead { color: var(--ink-soft); font-size: 15.5px; max-width: 480px; }
 .pet-pains { margin-top: 20px; display: grid; gap: 8px; }
@@ -829,7 +734,7 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
   color: #7a5200;
 }
 .pet-scarcity strong { display: block; color: #5e3c00; margin-bottom: 3px; font-size: 15px; }
-.pet-price-card {
+.pet-offer {
   background: var(--panel);
   border: 1px solid var(--hairline);
   border-radius: 22px;
@@ -914,7 +819,7 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
   border-radius: 999px;
   padding: 5px 14px;
 }
-.chat-card {
+.chat-row {
   display: flex;
   gap: 14px;
   align-items: center;
@@ -926,15 +831,15 @@ h2 { font-size: clamp(29px, 4.4vw, 46px); }
   transform: translateY(16px) scale(.97);
   transition: opacity .5s var(--ease-pop), transform .5s var(--ease-pop);
 }
-.chat-card.pop { opacity: 1; transform: none; }
-.chat-card .mod-icon { width: 42px; height: 42px; margin: 0; }
-.chat-card .chat-body { flex: 1; }
-.chat-card h4 { font-size: 15.5px; font-weight: 700; }
-.chat-card p { font-size: 13.5px; color: var(--ink-soft); }
-.chat-card .chat-time { font-size: 11.5px; color: var(--ink-soft); align-self: flex-end; flex-shrink: 0; }
-.chat-card.bonus { border-style: dashed; background: #fdfefe; }
+.chat-row.pop { opacity: 1; transform: none; }
+.chat-row .mod-icon { width: 42px; height: 42px; margin: 0; }
+.chat-row .chat-body { flex: 1; }
+.chat-row h4 { font-size: 15.5px; font-weight: 700; }
+.chat-row p { font-size: 13.5px; color: var(--ink-soft); }
+.chat-row .chat-time { font-size: 11.5px; color: var(--ink-soft); align-self: flex-end; flex-shrink: 0; }
+.chat-row.bonus { border-style: dashed; background: #fdfefe; }
 @media (prefers-reduced-motion: reduce) {
-  .chat-card { transition: none; }
+  .chat-row { transition: none; }
   .ring-fill { transition: none; }
 }
 
@@ -971,7 +876,7 @@ footer {
   .mod:nth-child(n) { grid-column: span 1; }
   .mod:nth-child(5) { grid-column: span 2; }
   .why-grid { grid-template-columns: 1fr; }
-  .why-card:nth-child(2), .why-card:nth-child(3) { margin-top: 0; }
+  .why-item:nth-child(2), .why-item:nth-child(3) { margin-top: 0; }
   .plan-grid { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
   .plan-best { transform: none; }
   .plan-best:hover { transform: translateY(-5px); }
@@ -995,6 +900,33 @@ footer {
   .mod:nth-child(5) { grid-column: span 1; flex-direction: column; align-items: flex-start; }
   .hero-cta .btn { width: 100%; }
 }
+
+/* ===== 디자인 철칙 정리 2026-12-08: 박스 최소화, 알약 제거 ===== */
+.compare-strip { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+.compare-head { border-top: 2px solid var(--ink); padding-top: 12px; }
+.mod { background: none; border: 0; border-top: 1px solid var(--ink); border-radius: 0; padding: 20px 8px 8px 0; }
+.mod:hover { transform: none; box-shadow: none; border-color: var(--ink); }
+.mod:nth-child(5) { background: none; }
+.mod-icon { background: none; border-radius: 0; width: auto; height: auto; place-items: start; }
+.mod-tagline { background: none; color: var(--ink); border-radius: 0; border-top: 1px solid var(--hairline); padding: 22px 0 0; }
+.mod-tagline strong { color: var(--accent-deep); }
+.chain { background: none; border: 0; border-top: 1px solid rgba(255,255,255,.16); border-radius: 0; padding: 22px 0 6px; }
+.why-item { background: none; border: 0; border-top: 1px solid var(--ink); border-radius: 0; box-shadow: none; padding: 22px 0 0; }
+.why-item:nth-child(2), .why-item:nth-child(3) { margin-top: 0; }
+.why-note { margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--accent-deep); }
+.detail { border-block: 0; }
+.detail-art { background: none; border: 0; padding: 0; }
+.care-item { background: none; border: 0; border-top: 1px solid var(--ink); border-radius: 0; box-shadow: none; padding: 22px 0 0; }
+.price-meta { gap: 0; }
+.price-meta span { background: none; border-radius: 0; padding: 2px 16px; color: var(--ink-soft); }
+.price-meta span + span { border-left: 1px solid var(--hairline); }
+.plan { background: var(--panel); border-color: var(--accent); }
+.plan-includes { background: none; border: 0; border-top: 1px solid var(--hairline); border-radius: 0; padding: 26px 0 0; }
+.pet-banner { background: none; border: 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); border-radius: 0; box-shadow: none; padding: clamp(30px, 5vw, 52px) 0; }
+.pet-scarcity { background: none; border: 0; border-left: 3px solid var(--sun); border-radius: 0; padding: 4px 0 4px 16px; }
+.chat-day { background: none; border-radius: 0; padding: 0 0 4px; font-weight: 700; }
+.chat-row { background: none; border: 0; border-bottom: 1px solid var(--hairline); border-radius: 0; padding: 12px 2px; }
+.chat-row.bonus { background: none; border-style: solid; border-bottom-style: dashed; }
 </style>
 </head>
 <body>
@@ -1065,8 +997,7 @@ footer {
 <header class="hero" id="top">
   <div class="shell hero-grid">
     <div class="hero-copy" data-reveal>
-      <p class="eyebrow">단기임대 전문 청소 · 케어</p>
-      <h1>단기임대 자동화는<br><span class="accent">패키지</span>로 완성됩니다</h1>
+      <h1>단기임대 자동화는<br>패키지로 완성됩니다</h1>
       <div class="wipe hero-wipe" aria-hidden="true">
         <svg viewBox="0 0 560 40" preserveAspectRatio="none">
           <path class="wipe-glow" d="M6 24 C 140 10, 380 34, 554 16" pathLength="100"/>
@@ -1078,7 +1009,6 @@ footer {
         <a class="btn btn-primary" href="/apply">신청하기</a>
         <a class="btn btn-ghost" href="#pricing">요금 보기</a>
       </div>
-      <p class="hero-note">5 MODULES · 1 PACKAGE</p>
     </div>
     <div class="hero-art" aria-hidden="true" data-reveal>
       <svg viewBox="0 0 560 520" xmlns="http://www.w3.org/2000/svg" fill="none">
@@ -1137,7 +1067,6 @@ footer {
 <section class="modules-band" id="modules">
   <div class="shell">
     <div class="sec-head" data-reveal>
-      <p class="eyebrow">Package Modules</p>
       <div class="wipe" aria-hidden="true">
         <svg viewBox="0 0 320 26" preserveAspectRatio="none">
           <path class="wipe-glow" d="M4 16 C 90 6, 230 22, 316 10" pathLength="100"/>
@@ -1149,25 +1078,21 @@ footer {
     </div>
     <div class="mod-grid" data-reveal-group>
       <article class="mod" data-reveal>
-        <span class="mod-num">MODULE 01</span>
         <span class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-clean"/></svg></span>
         <h3>전체 청소</h3>
         <p>침실·욕실·주방·창틀 전체 청소</p>
       </article>
       <article class="mod" data-reveal>
-        <span class="mod-num">MODULE 02</span>
         <span class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bill"/></svg></span>
         <h3>관리비 알림</h3>
         <p>우편함 고지서 사진 즉시 전송</p>
       </article>
       <article class="mod" data-reveal>
-        <span class="mod-num">MODULE 03</span>
         <span class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bed"/></svg></span>
         <h3>침구 시트 교체</h3>
         <p>매 퇴실마다 새 시트로 교체</p>
       </article>
       <article class="mod" data-reveal>
-        <span class="mod-num">MODULE 04</span>
         <span class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-mail"/></svg></span>
         <h3>우편물 알림</h3>
         <p>도착 즉시 사진 알림</p>
@@ -1175,7 +1100,6 @@ footer {
       <article class="mod" data-reveal>
         <span class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-cam"/></svg></span>
         <div>
-          <span class="mod-num">MODULE 05</span>
           <h3>사진 5종 인증</h3>
           <p>청소 완료 즉시 5종 사진 전송 · 직접 방문 없이 원격 확인</p>
         </div>
@@ -1189,7 +1113,6 @@ footer {
 <section class="problem">
   <div class="shell">
     <div class="sec-head center" data-reveal>
-      <p class="eyebrow">왜 필요한가</p>
       <div class="wipe" aria-hidden="true">
         <svg viewBox="0 0 320 26" preserveAspectRatio="none">
           <path class="wipe-glow" d="M4 14 C 100 22, 220 6, 316 16" pathLength="100"/>
@@ -1200,17 +1123,17 @@ footer {
     </div>
     <div class="chain-wrap" data-reveal-group>
       <div class="chain" data-reveal>
-        <span>직접 방문</span><span class="arrow" aria-hidden="true">→</span>
-        <span>시간 소모</span><span class="arrow" aria-hidden="true">→</span>
+        <span>직접 방문</span><span class="arrow" aria-hidden="true"></span>
+        <span>시간 소모</span><span class="arrow" aria-hidden="true"></span>
         <span>부업이 아닌 노동</span>
       </div>
       <div class="chain" data-reveal>
-        <span>청소 불량 리뷰</span><span class="arrow" aria-hidden="true">→</span>
-        <span>공실</span><span class="arrow" aria-hidden="true">→</span>
+        <span>청소 불량 리뷰</span><span class="arrow" aria-hidden="true"></span>
+        <span>공실</span><span class="arrow" aria-hidden="true"></span>
         <span class="loss">월 30~50만원 손해</span>
       </div>
     </div>
-    <p class="problem-punch" data-reveal>그래서 <span class="accent">패키지</span>가 필요합니다</p>
+    <p class="problem-punch" data-reveal>그래서 패키지가 필요합니다</p>
   </div>
 </section>
 
@@ -1218,34 +1141,28 @@ footer {
 <section class="why">
   <div class="shell">
     <div class="sec-head" data-reveal>
-      <p class="eyebrow">Why Staycare</p>
       <div class="wipe" aria-hidden="true">
         <svg viewBox="0 0 320 26" preserveAspectRatio="none">
           <path class="wipe-glow" d="M4 12 C 80 22, 240 4, 316 16" pathLength="100"/>
           <path class="wipe-line" d="M4 12 C 80 22, 240 4, 316 16" pathLength="100"/>
         </svg>
       </div>
-      <h2>청소 대행이 아닙니다.<br>호스트가 만든 <span class="accent">패키지</span>입니다.</h2>
+      <h2>청소 대행이 아닙니다.<br>호스트가 만든 패키지입니다.</h2>
     </div>
     <div class="why-grid" data-reveal-group>
-      <article class="why-card" data-reveal>
-        <span class="why-num">01</span>
+      <article class="why-item" data-reveal>
         <h3>직접 단기임대를 운영합니다</h3>
         <p>삼삼엠투 기반 상현동·수원역·동탄 7개 물건을 직접 운영하며 겪은 청소 문제를 해결하기 위해 만들었습니다. 어떤 청소 회사보다 호스트 상황을 잘 압니다.</p>
-        <span class="why-tag">HOSTED BY HOST</span>
       </article>
-      <article class="why-card" data-reveal>
-        <span class="why-num">02</span>
+      <article class="why-item" data-reveal>
         <h3>부업 호스트의 시간을 되돌려드립니다</h3>
         <p>퇴실마다 직접 방문하고 계신가요? 완료 사진 5종으로 현장 확인 없이 원격 관리하세요.</p>
-        <span class="why-tag">REMOTE MANAGEMENT</span>
       </article>
-      <article class="why-card" data-reveal>
-        <span class="why-num">03</span>
+      <article class="why-item" data-reveal>
         <h3>관리비 미납, 모르고 계신 거 아닌가요?</h3>
         <p>부업으로 운영하다 보면 방문이 줄어들고 관리비 고지서가 쌓입니다. 전기·수도 미납 시 게스트 입실 중 단전·단수 사고로 이어질 수 있습니다.</p>
         <p>청소 방문 시 우편함의 관리비·청구서를 사진 찍어 즉시 전송합니다.</p>
-        <span class="why-tag">관리비 알림 포함</span>
+        <p class="why-note">관리비 알림 포함</p>
       </article>
     </div>
   </div>
@@ -1255,7 +1172,6 @@ footer {
 <section class="detail">
   <div class="shell">
     <div class="sec-head" data-reveal>
-      <p class="eyebrow">Module Detail · 청소</p>
       <div class="wipe" aria-hidden="true">
         <svg viewBox="0 0 320 26" preserveAspectRatio="none">
           <path class="wipe-glow" d="M4 16 C 110 4, 210 24, 316 12" pathLength="100"/>
@@ -1270,7 +1186,6 @@ footer {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-drain"/></svg>
         </div>
         <div class="detail-copy">
-          <p class="kicker">DRAIN</p>
           <h3>배수구 청소</h3>
           <p class="strong-line">머리카락·이물질, 배수구 끝까지</p>
           <p>샤워실·세면대 배수구, 전용 도구로 분해 세척</p>
@@ -1281,7 +1196,6 @@ footer {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-window"/></svg>
         </div>
         <div class="detail-copy">
-          <p class="kicker">WINDOW</p>
           <h3>창문틀 청소</h3>
           <p class="strong-line">먼지·곰팡이, 레일까지 완벽</p>
           <p>창틀 홈·새시 레일, 전용 브러시로 디테일</p>
@@ -1289,7 +1203,7 @@ footer {
       </div>
       
     </div>
-    <p class="detail-close" data-reveal>눈에 띄지 않는 곳까지, <span class="accent">디테일이 후기를 만듭니다</span></p>
+    <p class="detail-close" data-reveal>눈에 띄지 않는 곳까지, 디테일이 후기를 만듭니다</p>
   </div>
 </section>
 
@@ -1297,7 +1211,6 @@ footer {
 <section class="care">
   <div class="shell">
     <div class="sec-head" data-reveal>
-      <p class="eyebrow">Module Detail · 케어</p>
       <div class="wipe" aria-hidden="true">
         <svg viewBox="0 0 320 26" preserveAspectRatio="none">
           <path class="wipe-glow" d="M4 12 C 120 24, 200 2, 316 14" pathLength="100"/>
@@ -1308,12 +1221,12 @@ footer {
       <p class="lead">관리비 고지서 알림 · 우편물 알림, 단기임대 자동화 패키지에 기본 포함된 케어 모듈입니다.</p>
     </div>
     <div class="care-grid" data-reveal-group>
-      <article class="care-card" data-reveal>
+      <article class="care-item" data-reveal>
         <span class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bill"/></svg></span>
         <h3>관리비 전달</h3>
         <p><strong>우편함 관리비, 즉시 사진 전송.</strong> 전기·수도 미납 사고를 사전에 차단합니다.</p>
       </article>
-      <article class="care-card" data-reveal>
+      <article class="care-item" data-reveal>
         <span class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-mail"/></svg></span>
         <h3>우편물 알림</h3>
         <p><strong>도착 즉시 사진 알림.</strong> 관리비·청구서·우편물, 도착 시 즉시 전송합니다.</p>
@@ -1326,14 +1239,13 @@ footer {
 <section class="pricing" id="pricing">
   <div class="shell">
     <div class="sec-head center" data-reveal>
-      <p class="eyebrow">패키지 플랜</p>
       <div class="wipe" aria-hidden="true">
         <svg viewBox="0 0 320 26" preserveAspectRatio="none">
           <path class="wipe-glow" d="M4 14 C 110 24, 220 4, 316 16" pathLength="100"/>
           <path class="wipe-line" d="M4 14 C 110 24, 220 4, 316 16" pathLength="100"/>
         </svg>
       </div>
-      <h2>방 당 월 <span class="accent">10만원</span></h2>
+      <h2>방 당 월 10만원</h2>
     </div>
     <div class="price-meta" data-reveal>
       <span>2개 호실부터 신청 가능</span>
@@ -1368,21 +1280,19 @@ footer {
 <section class="pet" id="pet">
   <div class="shell">
     <div class="sec-head" data-reveal>
-      <p class="eyebrow">+ Option</p>
       <div class="wipe" aria-hidden="true">
         <svg viewBox="0 0 320 26" preserveAspectRatio="none">
           <path class="wipe-glow" d="M4 12 C 100 22, 230 4, 316 18" pathLength="100"/>
           <path class="wipe-line" d="M4 12 C 100 22, 230 4, 316 18" pathLength="100"/>
         </svg>
       </div>
-      <h2>반려동물 패키지, <span class="accent">옵션</span>으로 추가</h2>
+      <h2>반려동물 패키지, 옵션으로 추가</h2>
       <p class="lead">반려동물 동반 숙소를 운영하시면 반려동물 패키지를 옵션 상품으로 추가 구매하실 수 있습니다. 반려동물 동반 투숙객을 받으시는 호스트만 선택하시면 됩니다.</p>
     </div>
     <div class="pet-banner" data-reveal>
       <svg class="pet-watermark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-paw"/></svg>
       <div class="pet-inner">
         <div>
-          <span class="pet-kicker">PET OPTION</span>
           <h3>반려동물 투숙객,<br>왜 꺼리셨나요?</h3>
           <ul class="pet-pains">
             <li>퇴실 후 털·냄새 처리가 막막해서</li>
@@ -1395,7 +1305,7 @@ footer {
             단기임대 플랫폼 내 애완동반 허용 매물 10~15% 수준, 희소성이 곧 프리미엄 단가입니다
           </div>
         </div>
-        <div class="pet-price-card">
+        <div class="pet-offer">
           <p class="pet-price-label">메인 패키지 + 옵션 요금</p>
           <p class="pet-price">+80,000<small>원 / 회</small></p>
           <ul class="pet-list">
@@ -1415,7 +1325,6 @@ footer {
 <section class="proof" id="proof">
   <div class="shell">
     <div class="sec-head" data-reveal>
-      <p class="eyebrow">Module Detail · 인증</p>
       <div class="wipe" aria-hidden="true">
         <svg viewBox="0 0 320 26" preserveAspectRatio="none">
           <path class="wipe-glow" d="M4 16 C 120 2, 210 24, 316 10" pathLength="100"/>
@@ -1442,32 +1351,32 @@ footer {
       </div>
       <div class="chat-stack" id="chatStack" data-reveal>
         <p class="chat-day">STAYCARE 인증 알림</p>
-        <div class="chat-card" data-chat>
+        <div class="chat-row" data-chat>
           <span class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bed"/></svg></span>
           <div class="chat-body"><h4>침실</h4><p>침대 정리 완료</p></div>
           <span class="chat-time">사진 도착</span>
         </div>
-        <div class="chat-card" data-chat>
+        <div class="chat-row" data-chat>
           <span class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bath"/></svg></span>
           <div class="chat-body"><h4>화장실</h4><p>변기·세면대·바닥</p></div>
           <span class="chat-time">사진 도착</span>
         </div>
-        <div class="chat-card" data-chat>
+        <div class="chat-row" data-chat>
           <span class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-pan"/></svg></span>
           <div class="chat-body"><h4>주방</h4><p>싱크대·가스레인지</p></div>
           <span class="chat-time">사진 도착</span>
         </div>
-        <div class="chat-card" data-chat>
+        <div class="chat-row" data-chat>
           <span class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-window"/></svg></span>
           <div class="chat-body"><h4>창틀</h4><p>오염 제거 상태</p></div>
           <span class="chat-time">사진 도착</span>
         </div>
-        <div class="chat-card" data-chat>
+        <div class="chat-row" data-chat>
           <span class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-trash"/></svg></span>
           <div class="chat-body"><h4>쓰레기 봉투</h4><p>배출 완료</p></div>
           <span class="chat-time">사진 도착</span>
         </div>
-        <div class="chat-card bonus" data-chat>
+        <div class="chat-row bonus" data-chat>
           <span class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-mail"/></svg></span>
           <div class="chat-body"><h4>관리비·청구서·우편물</h4><p>도착 시 즉시 전송</p></div>
           <span class="chat-time">기본 포함</span>
@@ -1481,7 +1390,6 @@ footer {
 <section class="final">
   <div class="shell">
     <div class="sec-head center" data-reveal>
-      <p class="eyebrow">STAYCARE 단기임대 자동화 패키지</p>
       <div class="wipe" aria-hidden="true">
         <svg viewBox="0 0 320 26" preserveAspectRatio="none">
           <path class="wipe-glow" d="M4 14 C 90 24, 230 4, 316 14" pathLength="100"/>
@@ -1490,7 +1398,7 @@ footer {
       </div>
       <h2>지금 시작하세요</h2>
       <p class="final-sub">2개 호실부터 · 방 수에 맞춰 패키지 구성 1분 상담</p>
-      <a class="btn btn-primary" href="/apply">신청하기 →</a>
+      <a class="btn btn-primary" href="/apply">신청하기</a>
       <ul class="final-notes">
         <li>서비스 지역: 수원 · 용인(상현) · 동탄과 인근, 그 외 지역은 상담으로 확인</li>
         <li>신청 후 24시간 안에 문자로 연락드립니다</li>
