@@ -186,7 +186,7 @@ h1{font-size:1.5rem;margin-bottom:0.25rem;letter-spacing:-0.5px;}
 .meta{color:#5a5a5a;margin-bottom:1.5rem;font-size:0.875rem;}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e3dd;border-radius:10px;overflow:hidden;}
 th,td{text-align:left;padding:12px 16px;border-bottom:1px solid #f0eee8;font-size:0.875rem;vertical-align:top;}
-th{background:#f6f4ee;font-weight:600;color:#3a3a3a;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px;}
+th{background:#f6f4ee;font-weight:600;color:#3a3a3a;font-size:0.75rem;letter-spacing:0.5px;}
 tr:last-child td{border-bottom:none;}
 tr:hover td{background:#fafaf7;}
 a{color:#0E9A78;text-decoration:none;}
